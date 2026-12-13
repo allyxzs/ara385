@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Mercury 22.01.8 (pacotes .deb oficiais, noble)
+        run: |
+          # O pacote "mercury" do Ubuntu não é a linguagem Mercury;
+          # usamos os .deb oficiais do mercurylang.org para noble,
+          # extraídos em ~/mercury-ara385/root, sem apt global.
+          mkdir -p "$HOME/mercury-ara385/debs" "$HOME/mercury-ara385/root"
+          cd "$HOME/mercury-ara385/debs"
+          for p in mercury-tools mercury-llc mercury-llc-dev \
+                   mercury-gc mercury-gc-dev; do
+            curl -sL -O "https://dl.mercurylang.org/deb/pool/main/m/mercury/${p}_22.01.8-1~noble_amd64.deb"
+          done
+          for d in *.deb; do dpkg-deb -x "$d" "$HOME/mercury-ara385/root"; done
+          "$HOME/mercury-ara385/root/usr/bin/mmc" --version
+      - name: Testes
+        run: |
+          chmod +x bin/ara385
+          ./bin/ara385 --version
+          sh tests/testes.sh
+      - name: Gráfico determinístico
+        run: |
+          ./bin/ara385 grafico > assets/grafico.svg
+          git diff --exit-code assets/grafico.svg
