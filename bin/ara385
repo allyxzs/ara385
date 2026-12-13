@@ -1,0 +1,44 @@
+#!/bin/sh
+# ARA 385 — Teoria dos modelos em Mercury.
+# Localiza o mmc: $MMC, ~/mercury-ara385/root/usr/bin/mmc (pacotes
+# .deb oficiais do mercurylang.org extraídos sem apt global),
+# ./mercury/root/usr/bin/mmc ou "mmc" do PATH. Compila o núcleo
+# (grade asm_fast.gc) em build/ na primeira execução e reutiliza
+# o binário enquanto a fonte não mudar.
+set -eu
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+BIN="$DIR/build/ara385"
+SRC="$DIR/src/ara385.m"
+if [ -x "$BIN" ] && [ ! "$SRC" -nt "$BIN" ]; then
+    exec "$BIN" "$@"
+fi
+if [ -n "${MMC:-}" ]; then
+    MMC_BIN=$MMC
+elif [ -n "${HOME:-}" ] && [ -x "$HOME/mercury-ara385/root/usr/bin/mmc" ]; then
+    MMC_BIN=$HOME/mercury-ara385/root/usr/bin/mmc
+elif [ -x /home/hatch/mercury-ara385/root/usr/bin/mmc ]; then
+    MMC_BIN=/home/hatch/mercury-ara385/root/usr/bin/mmc
+elif [ -x "$DIR/mercury/root/usr/bin/mmc" ]; then
+    MMC_BIN=$DIR/mercury/root/usr/bin/mmc
+else
+    MMC_BIN=mmc
+fi
+# Se o mmc veio de uma árvore extraída (ROOT/usr/bin/mmc), aponta o
+# compilador e a biblioteca padrão para dentro dela.
+case "$MMC_BIN" in
+    */usr/bin/mmc)
+        RAIZ_MERCURY=$(dirname -- "$(dirname -- "$(dirname -- "$MMC_BIN")")")
+        MERCURY_COMPILER=$RAIZ_MERCURY/usr/bin/mercury_compile
+        MERCURY_STDLIB_DIR=$RAIZ_MERCURY/usr/lib/mercury
+        MERCURY_CONFIG_DIR=$RAIZ_MERCURY/usr/lib/mercury
+        export MERCURY_COMPILER MERCURY_STDLIB_DIR MERCURY_CONFIG_DIR
+        PATH=$RAIZ_MERCURY/usr/bin:$PATH
+        export PATH
+        ;;
+esac
+mkdir -p "$DIR/build/tmp"
+TMPDIR=$DIR/build/tmp
+export TMPDIR
+cp "$SRC" "$DIR/build/ara385.m"
+(cd "$DIR/build" && "$MMC_BIN" --make --grade asm_fast.gc ara385 >/dev/null)
+exec "$BIN" "$@"
