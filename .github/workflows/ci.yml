@@ -21,6 +21,11 @@ jobs:
             curl -sL -O "https://dl.mercurylang.org/deb/pool/main/m/mercury/${p}_22.01.8-1~noble_amd64.deb"
           done
           for d in *.deb; do dpkg-deb -x "$d" "$HOME/mercury-ara385/root"; done
+          # A árvore extraída não está em /usr: aponta o compilador e
+          # as bibliotecas para dentro dela (o lançador faz o mesmo).
+          export MERCURY_COMPILER="$HOME/mercury-ara385/root/usr/bin/mercury_compile"
+          export MERCURY_STDLIB_DIR="$HOME/mercury-ara385/root/usr/lib/mercury"
+          export MERCURY_CONFIG_DIR="$HOME/mercury-ara385/root/usr/lib/mercury"
           "$HOME/mercury-ara385/root/usr/bin/mmc" --version
       - name: Testes
         run: |
