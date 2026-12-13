@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="240" viewBox="0 0 820 240">
+  <rect width="820" height="240" fill="#e3cfa3"/>
+  <rect x="14" y="14" width="792" height="212" fill="#efe0bd" stroke="#3a2e22" stroke-width="2"/>
+  <g fill="#f4e8c8" stroke="#3a2e22" stroke-width="2">
+    <rect x="44" y="52" width="150" height="96"/>
+    <rect x="194" y="52" width="110" height="96"/>
+    <rect x="44" y="148" width="110" height="56"/>
+    <rect x="154" y="148" width="150" height="56"/>
+  </g>
+  <g stroke="#3a2e22" stroke-width="2" fill="none">
+    <path d="M194 110 A34 34 0 0 1 228 144"/>
+    <path d="M154 176 A28 28 0 0 0 126 148"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#2e4a62" text-anchor="middle">
+    <text x="119" y="96">ESTRUTURAS</text>
+    <text x="119" y="114">4,20 × 3,60</text>
+    <text x="249" y="96">ŁOŚ</text>
+    <text x="249" y="114">3,90 × 3,60</text>
+    <text x="99" y="180">TIPOS</text>
+    <text x="229" y="180">CATEGORICIDADE</text>
+  </g>
+  <g stroke="#2e4a62" stroke-width="1">
+    <line x1="44" y1="36" x2="304" y2="36" stroke-dasharray="5 3"/>
+    <line x1="44" y1="30" x2="44" y2="42"/>
+    <line x1="304" y1="30" x2="304" y2="42"/>
+  </g>
+  <text x="174" y="28" text-anchor="middle" font-family="monospace" font-size="12" fill="#2e4a62">12,60 m</text>
+  <text x="560" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="#3a2e22">ARA 385</text>
+  <text x="560" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="23" fill="#3a2e22">Teoria dos modelos em Mercury</text>
+  <text x="560" y="154" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#2e4a62">A verdade, cômodo a cômodo</text>
+  <text x="560" y="190" text-anchor="middle" font-family="monospace" font-size="13" fill="#2e4a62">maquete em papelão e madeira balsa · escala 1:50</text>
+</svg>
